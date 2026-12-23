@@ -2,7 +2,6 @@
 let isProcessing = false;
 
 async function procesarTareasPendientes(quemetodo) {
-        // --- NUEVO: Guardar registro de éxito ---
         const registroExito = {
             fechatiempo: Date.now(),
             metodo: quemetodo+' Plano '
@@ -70,6 +69,7 @@ async function procesarTareasPendientes(quemetodo) {
 
     } catch (err) {
         console.error('[sw] Error en procesarTareasPendientes:', err);
+        isProcessing = false;
     } finally {
         isProcessing = false;
     }

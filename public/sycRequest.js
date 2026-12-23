@@ -88,8 +88,9 @@ var syncRequest = async (estado,endpoint=ENDPOINTFIEL.PROXYSAT) => {
                 await updestado(request, ESTADOREQ.ERRORFETCH, err.message);
             }
         }
-        return Promise.resolve(); // Terminaron todas las tareas de este estado
+        return true; // Terminaron todas las tareas de este estado
     } catch (error) {
         console.error("Error en syncRequest:", error);
+        return false;
     }
 };
