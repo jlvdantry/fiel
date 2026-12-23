@@ -466,12 +466,13 @@ function inserta_factura(faeljson)
                 json.yearEmision=faeljson["cfdi:Comprobante"]["@attributes"].Fecha.substring(0,4);
 
                 if (faeljson["cfdi:Comprobante"]["cfdi:Complemento"]["nomina12:Nomina"]) {
-			if (faeljson["cfdi:Comprobante"]["cfdi:Complemento"]["nomina12:Nomina"]["@attributes"]["FechaPago"].length>0 ) {
+			try {
 			   fechaPago=faeljson["cfdi:Comprobante"]["cfdi:Complemento"]["nomina12:Nomina"]["@attributes"].FechaPago
 			   yearPago=faeljson["cfdi:Comprobante"]["cfdi:Complemento"]["nomina12:Nomina"]["@attributes"].FechaPago.substring(0,4);
+			} catch (e) {
+                           json.fechaPago=json.fechaEmision;
+                           json.yearPago=json.yearEmision;
 			}
-                        json.fechaPago=fechaPago;
-                        json.yearPago=yearPago
                 }
                 openDatabasex(DBNAME, DBVERSION).then(function(db) {
                         return openObjectStore(db, 'request', "readwrite");
@@ -678,7 +679,7 @@ function obtieneelUltimoTokenActivoLoginFiel() {
                     } else {
                        reject({'msg':'el token no esta autenticado',key:obj.key,estado:obj.value.estado });
                     }
-               });
+               }).catch( reject('error en obtieneelUltimoTokenActivoLoginFiel'));
         })
 }
 

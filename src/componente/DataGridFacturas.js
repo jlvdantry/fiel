@@ -202,7 +202,7 @@ export default function DataGridFacturas(props) {
             {columns.map((col) => (
 		    col.name!=='PDF' &&  col.name!=='ID' && ( <div key={col.key} className="d-flex justify-content-between border-bottom py-1"> 
 			<small><b>{col.name}:</b></small> 
-			<small>{row[col.key]}</small>
+			<small>{row?.[col.key] ?? 'N/A'}</small>
 		      </div>
 		    ) 
             ))}
