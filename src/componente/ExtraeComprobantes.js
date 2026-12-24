@@ -69,9 +69,7 @@ export function  ExtraeComprobantes(fact,RFC) {
 				  if (tc==='P') { ingreso=0; egreso=0;  ivaAcreditado=0  ; ivaCobrado=0 }
 			       }
 			       if (x.value.passdata["cfdi:Comprobante"]["cfdi:Complemento"].hasOwnProperty("nomina12:Nomina")) {
-				       if ( x.value.passdata["cfdi:Comprobante"]["cfdi:Complemento"]["nomina12:Nomina"]["@attributes"]["FechaPago"].length>0 ) {
-					  fechaPago=x.value.passdata["cfdi:Comprobante"]["cfdi:Complemento"]["nomina12:Nomina"]["@attributes"].FechaPago
-				       }
+				          fechaPago=x.value.fechaPago;
 			       }
 			       datoFactura={         "Emisor" : rfcEmisor
 						    ,"Nombre Emisor" : x.value.passdata["cfdi:Comprobante"]["cfdi:Emisor"]["@attributes"].Nombre
